@@ -1,0 +1,921 @@
+/* ============================================================
+   Jai Shree Ram Community — Responsive Web Theme
+   ============================================================ */
+
+:root {
+  --spotify-green: #1db954;
+  --spotify-black: #000000;
+  --spotify-dark-grey: #1c1c1e;
+  --spotify-light-grey: #b3b3b3;
+  --spotify-white: #ffffff;
+  --navy-blue: #000042;
+  --gold: #ffd700;
+  --gold-popup: #d4af37;
+  --danger-soft: #ff6b6b;
+
+  --font-sans: 'Roboto', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--spotify-black);
+  color: var(--spotify-white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.app-root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--spotify-black);
+}
+
+/* ============================================================
+   Bottom Branding Bar (matches MainActivity.kt)
+   ============================================================ */
+.bottom-branding-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+  padding-top: 4px;
+  pointer-events: none;
+}
+
+.bottom-branding-text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 2px 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+/* ============================================================
+   Home Screen (matches HomeScreen.kt)
+   ============================================================ */
+.home-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--spotify-black);
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+}
+
+.home-header {
+  position: relative;
+  width: 100%;
+  padding: clamp(12px, 3vw, 20px) 16px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+}
+
+.home-title {
+  margin: 0;
+  font-size: clamp(20px, 5vw, 28px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--spotify-white);
+  text-align: center;
+  letter-spacing: 0;
+  padding: 0 12px;
+}
+
+/* Invisible top-right hotspot (54x54) for Song Downloads info dialog */
+.home-secret-hotspot {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 18px);
+  padding: 12px clamp(12px, 3.5vw, 20px) calc(84px + env(safe-area-inset-bottom));
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .home-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px 24px 92px;
+  }
+}
+
+@media (min-width: 960px) {
+  .home-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    padding: 24px 28px 96px;
+  }
+}
+
+/* Liquid transparent glass card (HomeScreen.kt -> GodItem) */
+.god-card {
+  width: 100%;
+  aspect-ratio: 0.85;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.18s ease, background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.god-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.god-card:active {
+  transform: scale(0.97);
+}
+
+.god-card-image-wrap {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+}
+
+.god-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+.god-card-name {
+  font-size: clamp(13px, 3.6vw, 16px);
+  font-weight: 700;
+  color: var(--spotify-white);
+  padding: 4px 8px 12px;
+  text-align: center;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+/* ============================================================
+   Song Downloads Info Dialog (matches HomeScreen.kt AlertDialog)
+   ============================================================ */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.info-dialog {
+  width: 100%;
+  max-width: 340px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #1e1e1e;
+  border-radius: 28px;
+  padding: 24px;
+  color: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.info-dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.info-dialog-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.info-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-dialog-stat {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.info-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.info-progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 3px;
+  transition: width 0.25s ease;
+}
+
+.info-dialog-sub {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.info-dialog-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.info-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.info-dialog-ok {
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 12px;
+}
+
+.info-dialog-ok:hover {
+  background: rgba(255, 215, 0, 0.12);
+}
+
+/* ============================================================
+   Intro Video Screen (matches IntroVideoScreen.kt)
+   ============================================================ */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+}
+
+.intro-skip-btn {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.intro-skip-btn:hover {
+  background: rgba(0, 0, 0, 0.78);
+  transform: scale(1.05);
+}
+
+.intro-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.intro-play-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.intro-play-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ============================================================
+   God Detail & Folder List Screens
+   (matches GodDetailScreen.kt & FolderListScreen.kt)
+   ============================================================ */
+.detail-screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.detail-screen-fallback {
+  background: #f5f5f7;
+}
+
+.detail-bg-image {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.detail-bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.detail-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+}
+
+.detail-topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 8px;
+  background: transparent;
+}
+
+.detail-back-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.detail-back-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.detail-topbar-title {
+  margin: 0;
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-body {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px clamp(12px, 3.5vw, 16px) calc(84px + env(safe-area-inset-bottom));
+}
+
+.detail-section-title {
+  margin: 0 0 10px;
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 700;
+  color: var(--navy-blue);
+}
+
+.song-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Frosted white liquid glass song card */
+.song-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(13px, 3vw, 16px);
+  text-align: left;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 66, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.song-card:hover {
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-1px);
+}
+
+.song-card:active {
+  transform: scale(0.985);
+}
+
+.song-card-icon {
+  flex-shrink: 0;
+}
+
+.song-card-title {
+  font-size: clamp(14px, 3.8vw, 16px);
+  line-height: 1.45;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--navy-blue);
+  word-break: break-word;
+}
+
+/* ============================================================
+   Audio Player Screen (Top floating control bar + synced lyrics)
+   ============================================================ */
+.player-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--spotify-black);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Floating Transparent Glass Control Bar pinned at TOP */
+.player-glass-bar {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 20;
+  margin: 0 clamp(10px, 2.5vw, 16px) 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 25px;
+  background: rgba(28, 28, 30, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.player-bar-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.player-primary-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  order: 3;
+}
+
+.player-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 681px) {
+  /* Single sleek horizontal row on tablet / laptop / landscape */
+  .player-bar-main {
+    display: contents;
+  }
+
+  .player-icon-btn {
+    order: 1;
+  }
+
+  .player-song-title {
+    order: 2;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .player-controls-group {
+    order: 3;
+  }
+
+  .player-primary-right {
+    order: 4;
+  }
+}
+
+.player-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.player-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.player-song-title {
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--spotify-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-ctrl-btn {
+  color: var(--spotify-green);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.player-ctrl-btn:hover {
+  background: rgba(29, 185, 84, 0.12);
+}
+
+.player-ctrl-bg {
+  font-size: 13px;
+}
+
+.player-play-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-play-btn:hover {
+  background: rgba(29, 185, 84, 0.14);
+}
+
+.player-progress-pct {
+  color: var(--spotify-green);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 6px 0 2px;
+  min-width: 38px;
+  text-align: right;
+}
+
+@media (max-width: 680px) {
+  /* Clean two-row responsive top bar on narrow phones */
+  .player-glass-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    border-radius: 22px;
+    padding: 4px 8px 6px 4px;
+  }
+
+  .player-bar-main {
+    width: 100%;
+  }
+
+  .player-song-title {
+    font-size: 14px;
+  }
+
+  .player-controls-group {
+    width: 100%;
+    justify-content: space-around;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 4px;
+    margin-top: 2px;
+  }
+
+  .player-ctrl-btn {
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+
+  .player-ctrl-bg {
+    font-size: 13px;
+  }
+}
+
+.player-lyrics-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  padding: 36px clamp(12px, 3vw, 24px) 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Subtle dark scrollbar */
+.player-lyrics-area::-webkit-scrollbar {
+  width: 4px;
+}
+.player-lyrics-area::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+}
+
+.player-lyrics-list {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lyric-line {
+  width: 100%;
+  text-align: center;
+  white-space: pre-line;
+  padding: 8px clamp(8px, 2.5vw, 16px);
+  line-height: 1.5;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s ease, font-size 0.15s ease;
+  border-radius: 12px;
+  word-break: break-word;
+}
+
+.lyric-line:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lyric-line-past {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.lyric-line-active {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.lyric-line-gap {
+  margin-bottom: 24px;
+}
+
+.lyric-powered-by {
+  width: 100%;
+  text-align: center;
+  padding: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 215, 0, 0.75);
+}
+
+.player-loading {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.gold-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 215, 0, 0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.player-loading-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.player-empty {
+  margin: auto;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.autoplay-banner {
+  position: fixed;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(29, 185, 84, 0.25);
+  border: 1px solid rgba(29, 185, 84, 0.7);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Connection Lost Popup (matches ConnectionLostPopup.kt)
+   ============================================================ */
+.connection-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.connection-card {
+  width: 100%;
+  max-width: 360px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #221f24 0%, #141216 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+}
+
+.connection-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(229, 115, 115, 0.15);
+  border: 1px solid rgba(229, 115, 115, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.connection-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.connection-desc {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.connection-btn-primary {
+  width: 100%;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--gold-popup);
+  color: #000000;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.connection-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.connection-btn-secondary {
+  width: 100%;
+  height: 46px;
+  border-radius: 14px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.connection-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
