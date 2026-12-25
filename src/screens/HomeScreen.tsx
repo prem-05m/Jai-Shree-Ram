@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { SettingsIcon } from '../components/Icons';
+import { SettingsModal } from '../components/SettingsModal';
 import { SongDownloadsDialog } from '../components/SongDownloadsDialog';
 import type { God } from '../types/god';
 
@@ -10,6 +12,7 @@ interface HomeScreenProps {
 export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
   const navigate = useNavigate();
   const [showInfoDialog, setShowInfoDialog] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
 
   const handleGodClick = (god: God) => {
     if (god.introVideoUrl && god.introVideoUrl.trim().length > 0) {
@@ -24,6 +27,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
   return (
     <main className="home-screen">
       <header className="home-header">
+        <button
+          type="button"
+          className="home-settings-btn"
+          aria-label="Open Settings"
+          onClick={() => setShowSettings(true)}
+        >
+          <SettingsIcon size={24} color="#ffffff" />
+        </button>
+
         <h1 className="home-title">Jai Shree Ram Community</h1>
 
         {/* Invisible top-right hotspot matching Android's secret Song Downloads dialog */}
@@ -67,6 +79,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
           gods={gods}
           onClose={() => setShowInfoDialog(false)}
         />
+      )}
+
+      {showSettings && (
+        <SettingsModal gods={gods} onClose={() => setShowSettings(false)} />
       )}
     </main>
   );

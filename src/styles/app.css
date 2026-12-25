@@ -919,3 +919,306 @@ button:focus-visible {
 .connection-btn-secondary:hover {
   background: rgba(255, 255, 255, 0.08);
 }
+
+/* ============================================================
+   Home Settings Button & Settings Modal
+   ============================================================ */
+.home-settings-btn {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.home-settings-btn svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.home-settings-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.home-settings-btn:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.settings-contact-card {
+  border-color: rgba(255, 215, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-contact-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.settings-contact-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.settings-contact-tamil {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.settings-email-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.42);
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.settings-email-btn:hover {
+  background: rgba(255, 215, 0, 0.2);
+}
+
+.home-title {
+  padding: 0 52px;
+}
+
+.settings-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  background: #0d0d10;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+}
+
+.settings-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.settings-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.settings-header-spacer {
+  width: 38px;
+  height: 38px;
+}
+
+.settings-modal-body {
+  padding: 14px 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 215, 0, 0.85);
+  padding: 6px 4px 0;
+}
+
+.settings-card {
+  background: #1a1a1d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.settings-card-flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-group-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.settings-muted-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 2px;
+}
+
+.settings-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-chip {
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.settings-chip:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.settings-chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000000;
+}
+
+.settings-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 12px 0;
+}
+
+.settings-divider-inset {
+  margin: 0 14px;
+}
+
+.settings-app-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.settings-app-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.settings-app-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.settings-app-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-app-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.settings-app-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+  margin-top: 2px;
+}
+
+.settings-action-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.settings-action-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.settings-footer-text {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.48);
+  padding: 8px 0 4px;
+}
+
+.settings-legal-content {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.settings-legal-content h4 {
+  margin: 14px 0 4px;
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.settings-legal-content p {
+  margin: 0 0 8px;
+}
+
+.settings-legal-content code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+}

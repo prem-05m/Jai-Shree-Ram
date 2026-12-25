@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "announcement": {
+    "enabled": false,
+    "title": "Special Update",
+    "message": "New devotional songs and synchronized lyrics are now available!",
+    "actionLabel": "Visit Website",
+    "actionUrl": "https://jaishreeram.phynex.in"
+  },
+  "theme": {
+    "accentColor": "#FFD700",
+    "backgroundColor": "#000000"
+  },
+  "contact": {
+    "email": "phynex.tech@gmail.com",
+    "messageEn": "For freelance projects, custom app or web development, collaborations, technical queries, suggestions, or general inquiries, feel free to contact us.",
+    "messageTa": "ஃப்ரீலான்ஸ் திட்டங்கள், ஆப் அல்லது இணையதள உருவாக்கம், ஒத்துழைப்புகள், சந்தேகங்கள், ஆலோசனைகள் மற்றும் பொதுவான விசாரணைகளுக்கு எங்களைத் தொடர்பு கொள்ளவும்."
+  },
+  "features": {
+    "showOtherApps": true,
+    "showContactCard": true
+  }
+}
