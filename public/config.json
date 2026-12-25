@@ -1,15 +1,12 @@
 {
-  "version": 1,
+  "homeTitle": "Jai Shree Ram Community",
+  "accentColor": "#FFD700",
   "announcement": {
     "enabled": false,
-    "title": "Special Update",
-    "message": "New devotional songs and synchronized lyrics are now available!",
-    "actionLabel": "Visit Website",
-    "actionUrl": "https://jaishreeram.phynex.in"
-  },
-  "theme": {
-    "accentColor": "#FFD700",
-    "backgroundColor": "#000000"
+    "title": "",
+    "message": "",
+    "actionText": "",
+    "actionUrl": ""
   },
   "contact": {
     "email": "phynex.tech@gmail.com",

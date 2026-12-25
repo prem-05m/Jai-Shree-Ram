@@ -6,6 +6,10 @@ import {
   setBgVolume,
   setPlaybackSpeed,
 } from '../services/playerSettings';
+import {
+  DEFAULT_REMOTE_CONFIG,
+  type AppRemoteConfig,
+} from '../services/remoteConfig';
 import type { God } from '../types/god';
 import {
   ArrowBackIcon,
@@ -16,6 +20,7 @@ import {
 
 interface SettingsModalProps {
   gods: God[];
+  remoteConfig?: AppRemoteConfig;
   onClose: () => void;
 }
 
@@ -57,7 +62,10 @@ const BG_VOLUMES = [0.0, 0.4, 0.7, 1.0, 1.5, 2.0];
 
 type ActiveView = 'main' | 'terms' | 'privacy';
 
-export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
+export const SettingsModal: React.FC<SettingsModalProps> = ({
+  remoteConfig = DEFAULT_REMOTE_CONFIG,
+  onClose,
+}) => {
   const [speed, setSpeed] = useState<number>(() => getPlaybackSpeed());
   const [bgVol, setBgVol] = useState<number>(() => getBgVolume());
   const [activeView, setActiveView] = useState<ActiveView>('main');
@@ -188,55 +196,56 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                 </div>
               </div>
 
-              <div className="settings-section-label">OUR OTHER APPS</div>
-              <div className="settings-card settings-card-flush">
-                {apps.map((app, idx) => (
-                  <React.Fragment key={app.playStoreUrl}>
-                    <a
-                      href={app.playStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="settings-app-row"
-                    >
-                      <img
-                        src={app.iconUrl}
-                        alt={app.title}
-                        className="settings-app-icon"
-                      />
-                      <div className="settings-app-info">
-                        <div className="settings-app-title">{app.title}</div>
-                        <div className="settings-app-sub">{app.subtitle}</div>
-                      </div>
-                      <ExternalLinkIcon size={18} color="#ffd700" />
-                    </a>
-                    {idx < apps.length - 1 && (
-                      <div className="settings-divider settings-divider-inset" />
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
+              {remoteConfig.features.showOtherApps && (
+                <>
+                  <div className="settings-section-label">OUR OTHER APPS</div>
+                  <div className="settings-card settings-card-flush">
+                    {apps.map((app, idx) => (
+                      <React.Fragment key={app.playStoreUrl}>
+                        <a
+                          href={app.playStoreUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="settings-app-row"
+                        >
+                          <img
+                            src={app.iconUrl}
+                            alt={app.title}
+                            className="settings-app-icon"
+                          />
+                          <div className="settings-app-info">
+                            <div className="settings-app-title">{app.title}</div>
+                            <div className="settings-app-sub">{app.subtitle}</div>
+                          </div>
+                          <ExternalLinkIcon size={18} color="#ffd700" />
+                        </a>
+                        {idx < apps.length - 1 && (
+                          <div className="settings-divider settings-divider-inset" />
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </>
+              )}
 
-              {/* Contact & Freelancing Card (directly below Our Other Apps) */}
-              <div className="settings-card settings-contact-card">
-                <div className="settings-contact-title">Contact &amp; Inquiries</div>
-                <p className="settings-contact-text">
-                  For freelance projects, custom app or web development, collaborations,
-                  technical queries, suggestions, or general inquiries, feel free to
-                  contact us.
-                </p>
-                <p className="settings-contact-text settings-contact-tamil">
-                  ஃப்ரீலான்ஸ் திட்டங்கள், ஆப் அல்லது இணையதள உருவாக்கம், ஒத்துழைப்புகள்,
-                  சந்தேகங்கள், ஆலோசனைகள் மற்றும் பொதுவான விசாரணைகளுக்கு எங்களைத்
-                  தொடர்பு கொள்ளவும்.
-                </p>
-                <a
-                  href="mailto:phynex.tech@gmail.com?subject=Project%20%2F%20Inquiry%20-%20Phynex"
-                  className="settings-email-btn"
-                >
-                  <span>phynex.tech@gmail.com</span>
-                  <ExternalLinkIcon size={16} color="#ffd700" />
-                </a>
-              </div>
+              {remoteConfig.features.showContactCard && (
+                <div className="settings-card settings-contact-card">
+                  <div className="settings-contact-title">Contact &amp; Inquiries</div>
+                  <p className="settings-contact-text">
+                    {remoteConfig.contact.messageEn}
+                  </p>
+                  <p className="settings-contact-text settings-contact-tamil">
+                    {remoteConfig.contact.messageTa}
+                  </p>
+                  <a
+                    href={`mailto:${remoteConfig.contact.email}?subject=Project%20%2F%20Inquiry%20-%20Phynex`}
+                    className="settings-email-btn"
+                  >
+                    <span>{remoteConfig.contact.email}</span>
+                    <ExternalLinkIcon size={16} color="#ffd700" />
+                  </a>
+                </div>
+              )}
 
               <div className="settings-section-label">LEGAL &amp; ABOUT</div>
               <div className="settings-card settings-card-flush">

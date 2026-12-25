@@ -1,8 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SettingsIcon } from '../components/Icons';
 import { SettingsModal } from '../components/SettingsModal';
 import { SongDownloadsDialog } from '../components/SongDownloadsDialog';
+import {
+  DEFAULT_REMOTE_CONFIG,
+  fetchRemoteConfig,
+  type AppRemoteConfig,
+} from '../services/remoteConfig';
 import type { God } from '../types/god';
 
 interface HomeScreenProps {
@@ -13,6 +18,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
   const navigate = useNavigate();
   const [showInfoDialog, setShowInfoDialog] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [remoteConfig, setRemoteConfig] = useState<AppRemoteConfig>(
+    DEFAULT_REMOTE_CONFIG
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchRemoteConfig().then((cfg) => {
+      if (!cancelled) setRemoteConfig(cfg);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleGodClick = (god: God) => {
     if (god.introVideoUrl && god.introVideoUrl.trim().length > 0) {
@@ -23,6 +41,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
       navigate(`/god/${god.id}`);
     }
   };
+
+  const { announcement } = remoteConfig;
 
   return (
     <main className="home-screen">
@@ -36,7 +56,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
           <SettingsIcon size={24} color="#ffffff" />
         </button>
 
-        <h1 className="home-title">Jai Shree Ram Community</h1>
+        <h1 className="home-title">{remoteConfig.homeTitle}</h1>
 
         {/* Invisible top-right hotspot matching Android's secret Song Downloads dialog */}
         <button
@@ -46,6 +66,29 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
           onClick={() => setShowInfoDialog(true)}
         />
       </header>
+
+      {announcement.enabled && (announcement.title || announcement.message) && (
+        <section className="home-announcement-wrap" aria-label="Announcement">
+          <div className="home-announcement-card">
+            {announcement.title && (
+              <div className="home-announcement-title">{announcement.title}</div>
+            )}
+            {announcement.message && (
+              <div className="home-announcement-msg">{announcement.message}</div>
+            )}
+            {announcement.actionUrl && announcement.actionText && (
+              <a
+                href={announcement.actionUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="home-announcement-btn"
+              >
+                {announcement.actionText}
+              </a>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="home-grid" aria-label="Deities">
         {gods.map((god) => (
@@ -82,7 +125,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
       )}
 
       {showSettings && (
-        <SettingsModal gods={gods} onClose={() => setShowSettings(false)} />
+        <SettingsModal
+          gods={gods}
+          remoteConfig={remoteConfig}
+          onClose={() => setShowSettings(false)}
+        />
       )}
     </main>
   );
