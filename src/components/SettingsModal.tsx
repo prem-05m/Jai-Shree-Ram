@@ -16,6 +16,7 @@ import {
   ChevronRightIcon,
   CloseIcon,
   ExternalLinkIcon,
+  GlobeIcon,
   MailIcon,
   SparkleIcon,
 } from './Icons';
@@ -267,16 +268,33 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     </p>
                   </div>
 
-                  <a
-                    href={`mailto:${remoteConfig.contact.email}?subject=Project%20%2F%20Inquiry%20-%20Phynex`}
-                    className="contact-pro-cta"
-                  >
-                    <span className="contact-pro-cta-left">
-                      <MailIcon size={18} color="#000000" />
-                      <span>{remoteConfig.contact.email}</span>
-                    </span>
-                    <ExternalLinkIcon size={16} color="#000000" />
-                  </a>
+                  <div className="contact-pro-actions">
+                    <a
+                      href={`mailto:${remoteConfig.contact.email}?subject=Project%20%2F%20Inquiry%20-%20Phynex`}
+                      className="contact-pro-cta"
+                    >
+                      <span className="contact-pro-cta-left">
+                        <MailIcon size={18} color="#000000" />
+                        <span>{remoteConfig.contact.email}</span>
+                      </span>
+                      <ExternalLinkIcon size={16} color="#000000" />
+                    </a>
+
+                    {remoteConfig.contact.website && (
+                      <a
+                        href={remoteConfig.contact.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="contact-pro-cta-secondary"
+                      >
+                        <span className="contact-pro-cta-left">
+                          <GlobeIcon size={18} color="#ffd700" />
+                          <span>{remoteConfig.contact.websiteLabel}</span>
+                        </span>
+                        <ExternalLinkIcon size={16} color="#ffd700" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               )}
 

@@ -1111,6 +1111,12 @@ button:focus-visible {
   color: rgba(255, 255, 255, 0.78);
 }
 
+.contact-pro-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .contact-pro-cta {
   display: flex;
   align-items: center;
@@ -1128,6 +1134,26 @@ button:focus-visible {
 
 .contact-pro-cta:hover {
   filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.contact-pro-cta-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.42);
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.contact-pro-cta-secondary:hover {
+  background: rgba(255, 215, 0, 0.18);
   transform: translateY(-1px);
 }
 

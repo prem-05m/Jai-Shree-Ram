@@ -11,6 +11,8 @@ export interface ContactConfig {
   title: string;
   subtitle: string;
   email: string;
+  website: string;
+  websiteLabel: string;
   highlights: string[];
   messageEn: string;
   messageTa: string;
@@ -44,6 +46,8 @@ export const DEFAULT_REMOTE_CONFIG: AppRemoteConfig = {
     title: 'Contact & Inquiries',
     subtitle: "Let's build something meaningful together",
     email: 'phynex.tech@gmail.com',
+    website: 'https://phynex.in',
+    websiteLabel: 'phynex.in',
     highlights: [
       'App Development',
       'Web Development',
@@ -117,6 +121,15 @@ export async function fetchRemoteConfig(): Promise<AppRemoteConfig> {
           typeof raw.contact?.email === 'string' && raw.contact.email.trim()
             ? raw.contact.email.trim()
             : DEFAULT_REMOTE_CONFIG.contact.email,
+        website:
+          typeof raw.contact?.website === 'string' && raw.contact.website.trim()
+            ? raw.contact.website.trim()
+            : DEFAULT_REMOTE_CONFIG.contact.website,
+        websiteLabel:
+          typeof raw.contact?.websiteLabel === 'string' &&
+          raw.contact.websiteLabel.trim()
+            ? raw.contact.websiteLabel.trim()
+            : DEFAULT_REMOTE_CONFIG.contact.websiteLabel,
         highlights: Array.isArray(raw.contact?.highlights)
           ? raw.contact.highlights.filter(
               (h: unknown): h is string => typeof h === 'string' && h.trim().length > 0
