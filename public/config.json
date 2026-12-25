@@ -9,8 +9,18 @@
     "actionUrl": ""
   },
   "contact": {
+    "badge": "AVAILABLE FOR PROJECTS",
+    "title": "Contact & Inquiries",
+    "subtitle": "Let's build something meaningful together",
     "email": "phynex.tech@gmail.com",
-    "messageEn": "For freelance projects, custom app or web development, collaborations, technical queries, suggestions, or general inquiries, feel free to contact us.",
+    "highlights": [
+      "App Development",
+      "Web Development",
+      "Freelance Projects",
+      "Collaborations",
+      "Queries & Suggestions"
+    ],
+    "messageEn": "For freelance projects, custom app or web development, collaborations, technical queries, suggestions, or general inquiries, feel free to reach out to us.",
     "messageTa": "ஃப்ரீலான்ஸ் திட்டங்கள், ஆப் அல்லது இணையதள உருவாக்கம், ஒத்துழைப்புகள், சந்தேகங்கள், ஆலோசனைகள் மற்றும் பொதுவான விசாரணைகளுக்கு எங்களைத் தொடர்பு கொள்ளவும்."
   },
   "features": {

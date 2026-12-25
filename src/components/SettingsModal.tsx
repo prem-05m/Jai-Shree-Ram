@@ -16,6 +16,8 @@ import {
   ChevronRightIcon,
   CloseIcon,
   ExternalLinkIcon,
+  MailIcon,
+  SparkleIcon,
 } from './Icons';
 
 interface SettingsModalProps {
@@ -229,20 +231,51 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               )}
 
               {remoteConfig.features.showContactCard && (
-                <div className="settings-card settings-contact-card">
-                  <div className="settings-contact-title">Contact &amp; Inquiries</div>
-                  <p className="settings-contact-text">
-                    {remoteConfig.contact.messageEn}
-                  </p>
-                  <p className="settings-contact-text settings-contact-tamil">
-                    {remoteConfig.contact.messageTa}
-                  </p>
+                <div className="settings-contact-pro">
+                  <div className="contact-pro-glow" aria-hidden="true" />
+                  <div className="contact-pro-top">
+                    <div className="contact-pro-badge">
+                      <SparkleIcon size={12} color="#ffd700" />
+                      <span>{remoteConfig.contact.badge}</span>
+                    </div>
+                    <div className="contact-pro-icon-box">
+                      <MailIcon size={20} color="#000000" />
+                    </div>
+                  </div>
+
+                  <div className="contact-pro-title">
+                    {remoteConfig.contact.title}
+                  </div>
+                  <div className="contact-pro-subtitle">
+                    {remoteConfig.contact.subtitle}
+                  </div>
+
+                  {remoteConfig.contact.highlights.length > 0 && (
+                    <div className="contact-pro-chips">
+                      {remoteConfig.contact.highlights.map((item) => (
+                        <span key={item} className="contact-pro-chip">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="contact-pro-messages">
+                    <p className="contact-pro-msg">{remoteConfig.contact.messageEn}</p>
+                    <p className="contact-pro-msg contact-pro-msg-ta">
+                      {remoteConfig.contact.messageTa}
+                    </p>
+                  </div>
+
                   <a
                     href={`mailto:${remoteConfig.contact.email}?subject=Project%20%2F%20Inquiry%20-%20Phynex`}
-                    className="settings-email-btn"
+                    className="contact-pro-cta"
                   >
-                    <span>{remoteConfig.contact.email}</span>
-                    <ExternalLinkIcon size={16} color="#ffd700" />
+                    <span className="contact-pro-cta-left">
+                      <MailIcon size={18} color="#000000" />
+                      <span>{remoteConfig.contact.email}</span>
+                    </span>
+                    <ExternalLinkIcon size={16} color="#000000" />
                   </a>
                 </div>
               )}

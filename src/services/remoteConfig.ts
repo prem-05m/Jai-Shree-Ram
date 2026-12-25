@@ -7,7 +7,11 @@ export interface AnnouncementConfig {
 }
 
 export interface ContactConfig {
+  badge: string;
+  title: string;
+  subtitle: string;
   email: string;
+  highlights: string[];
   messageEn: string;
   messageTa: string;
 }
@@ -36,9 +40,19 @@ export const DEFAULT_REMOTE_CONFIG: AppRemoteConfig = {
     actionUrl: '',
   },
   contact: {
+    badge: 'AVAILABLE FOR PROJECTS',
+    title: 'Contact & Inquiries',
+    subtitle: "Let's build something meaningful together",
     email: 'phynex.tech@gmail.com',
+    highlights: [
+      'App Development',
+      'Web Development',
+      'Freelance Projects',
+      'Collaborations',
+      'Queries & Suggestions',
+    ],
     messageEn:
-      'For freelance projects, custom app or web development, collaborations, technical queries, suggestions, or general inquiries, feel free to contact us.',
+      'For freelance projects, custom app or web development, collaborations, technical queries, suggestions, or general inquiries, feel free to reach out to us.',
     messageTa:
       'ஃப்ரீலான்ஸ் திட்டங்கள், ஆப் அல்லது இணையதள உருவாக்கம், ஒத்துழைப்புகள், சந்தேகங்கள், ஆலோசனைகள் மற்றும் பொதுவான விசாரணைகளுக்கு எங்களைத் தொடர்பு கொள்ளவும்.',
   },
@@ -86,10 +100,28 @@ export async function fetchRemoteConfig(): Promise<AppRemoteConfig> {
             : '',
       },
       contact: {
+        badge:
+          typeof raw.contact?.badge === 'string' && raw.contact.badge.trim()
+            ? raw.contact.badge.trim()
+            : DEFAULT_REMOTE_CONFIG.contact.badge,
+        title:
+          typeof raw.contact?.title === 'string' && raw.contact.title.trim()
+            ? raw.contact.title.trim()
+            : DEFAULT_REMOTE_CONFIG.contact.title,
+        subtitle:
+          typeof raw.contact?.subtitle === 'string' &&
+          raw.contact.subtitle.trim()
+            ? raw.contact.subtitle.trim()
+            : DEFAULT_REMOTE_CONFIG.contact.subtitle,
         email:
           typeof raw.contact?.email === 'string' && raw.contact.email.trim()
             ? raw.contact.email.trim()
             : DEFAULT_REMOTE_CONFIG.contact.email,
+        highlights: Array.isArray(raw.contact?.highlights)
+          ? raw.contact.highlights.filter(
+              (h: unknown): h is string => typeof h === 'string' && h.trim().length > 0
+            )
+          : DEFAULT_REMOTE_CONFIG.contact.highlights,
         messageEn:
           typeof raw.contact?.messageEn === 'string' &&
           raw.contact.messageEn.trim()
