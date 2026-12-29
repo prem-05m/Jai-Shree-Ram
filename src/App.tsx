@@ -13,6 +13,7 @@ import { FolderListScreen } from './screens/FolderListScreen';
 import { GodDetailScreen } from './screens/GodDetailScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { IntroVideoScreen } from './screens/IntroVideoScreen';
+import { LegalPage } from './screens/LegalPage';
 
 const AppShell: React.FC = () => {
   const location = useLocation();
@@ -58,6 +59,10 @@ const AppShell: React.FC = () => {
           path="/player/:godId/:songId"
           element={<AudioPlayerScreen gods={gods} isOnline={isOnline} />}
         />
+        <Route path="/about" element={<LegalPage kind="about" />} />
+        <Route path="/privacy-policy" element={<LegalPage kind="privacy" />} />
+        <Route path="/terms" element={<LegalPage kind="terms" />} />
+        <Route path="/contact" element={<LegalPage kind="contact" />} />
         <Route path="*" element={<HomeScreen gods={gods} />} />
       </Routes>
 

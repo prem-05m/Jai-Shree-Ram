@@ -73,9 +73,38 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding-bottom: max(6px, env(safe-area-inset-bottom));
-  padding-top: 4px;
-  pointer-events: none;
+  padding: 6px 12px max(6px, env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: auto;
+}
+
+.bottom-adsense-slot {
+  width: 100%;
+  max-width: 970px;
+  min-height: 50px;
+  margin-bottom: 4px;
+}
+
+.bottom-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 2px;
+}
+
+.bottom-footer-links a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.bottom-footer-links a:hover {
+  color: var(--gold);
 }
 
 .bottom-branding-text {
@@ -1409,4 +1438,122 @@ button:focus-visible {
   background: rgba(255, 255, 255, 0.1);
   padding: 1px 5px;
   border-radius: 4px;
+}
+
+.adsense-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ============================================================
+   Standalone Legal / Info Pages (AdSense Review Ready)
+   ============================================================ */
+.legal-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--spotify-black);
+  color: var(--spotify-white);
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.legal-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.legal-back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.legal-back-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.legal-header-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.legal-header-spacer {
+  width: 40px;
+  height: 40px;
+}
+
+.legal-content {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  line-height: 1.7;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.legal-updated {
+  font-size: 12.5px;
+  color: rgba(255, 215, 0, 0.82);
+  margin-top: 0;
+}
+
+.legal-content h2 {
+  margin: 22px 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.legal-content code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.legal-list {
+  padding-left: 20px;
+  margin: 8px 0 16px;
+}
+
+.legal-list li {
+  margin-bottom: 8px;
+}
+
+.legal-link {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.legal-tamil {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+}
+
+.legal-contact-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
 }
