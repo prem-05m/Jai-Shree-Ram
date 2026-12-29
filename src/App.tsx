@@ -5,6 +5,7 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { BottomBrandingBar } from './components/BottomBrandingBar';
 import { ConnectionLostPopup } from './components/ConnectionLostPopup';
 import { DEFAULT_GODS } from './data/godsData';
@@ -89,6 +90,7 @@ export const App: React.FC = () => {
   return (
     <BrowserRouter>
       <AppShell />
+      <Analytics />
     </BrowserRouter>
   );
 };
