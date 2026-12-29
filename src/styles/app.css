@@ -82,7 +82,7 @@ button:focus-visible {
 .bottom-adsense-slot {
   width: 100%;
   max-width: 970px;
-  min-height: 50px;
+  min-height: 0;
   margin-bottom: 4px;
 }
 
