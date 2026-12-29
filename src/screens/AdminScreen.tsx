@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ADS_CONFIG } from '../config/adsConfig';
 import {
   ANALYTICS_ENDPOINT,
   clearLocalAnalytics,
   exportAnalyticsCsv,
   fetchAnalyticsSummary,
+  formatDuration,
   GA_MEASUREMENT_ID,
   getLocalAnalyticsSummary,
   type AnalyticsEventType,
@@ -25,6 +27,9 @@ const EVENT_LABELS: Record<AnalyticsEventType, string> = {
   settings_open: 'Settings',
   app_click: 'App Link',
   contact_click: 'Contact',
+  time_ping: 'Time Ping',
+  ad_filled: 'Ad Filled',
+  ad_unfilled: 'Ad Unfilled',
 };
 
 const RankedListCard: React.FC<{ title: string; items: RankedItem[] }> = ({
@@ -85,9 +90,11 @@ export const AdminScreen: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (unlocked) {
-      loadData();
-    }
+    if (!unlocked) return;
+    loadData();
+    // Auto-refresh every 10 seconds for live dashboard updates
+    const interval = window.setInterval(loadData, 10000);
+    return () => window.clearInterval(interval);
   }, [unlocked, loadData]);
 
   const handleUnlock = (e: React.FormEvent) => {
@@ -128,8 +135,8 @@ export const AdminScreen: React.FC = () => {
           <div className="admin-gate-badge">PHYNEX ADMIN</div>
           <h1 className="admin-gate-title">Analytics Dashboard</h1>
           <p className="admin-gate-desc">
-            Enter your admin passcode to view site analytics for{' '}
-            <strong>jaishreeram.phynex.in</strong>.
+            Enter your admin passcode to view real-time analytics &amp; ads status
+            for <strong>jaishreeram.phynex.in</strong>.
           </p>
           <form onSubmit={handleUnlock} className="admin-gate-form">
             <input
@@ -180,7 +187,10 @@ export const AdminScreen: React.FC = () => {
           </button>
           <div>
             <h1 className="admin-title">Analytics Dashboard</h1>
-            <p className="admin-subtitle">jaishreeram.phynex.in</p>
+            <p className="admin-subtitle">
+              <span className="admin-live-dot" /> Live • Auto-refreshes every 10s •{' '}
+              jaishreeram.phynex.in
+            </p>
           </div>
         </div>
         <div className="admin-header-actions">
@@ -217,11 +227,12 @@ export const AdminScreen: React.FC = () => {
             </strong>
             <p>
               {source === 'remote'
-                ? 'Showing aggregated events from your remote analytics endpoint across all visitors.'
-                : 'Currently displaying events captured in this browser. To track ALL visitors globally, connect Google Analytics 4 (VITE_GA_MEASUREMENT_ID) or a Firebase/REST endpoint (VITE_ANALYTICS_ENDPOINT) in Vercel.'}
+                ? 'Showing real-time aggregated metrics across all visitors.'
+                : 'Vercel Web Analytics is active on the site. For global users inside this /admin panel, add VITE_ANALYTICS_ENDPOINT (e.g. Firebase Realtime DB .json URL) in Vercel.'}
             </p>
           </div>
           <div className="admin-status-pills">
+            <span className="admin-pill active">Vercel Analytics: Active</span>
             <span className={`admin-pill ${GA_MEASUREMENT_ID ? 'active' : ''}`}>
               GA4: {GA_MEASUREMENT_ID ? 'Connected' : 'Not set'}
             </span>
@@ -231,32 +242,143 @@ export const AdminScreen: React.FC = () => {
           </div>
         </div>
 
-        {/* KPI Cards */}
-        <section className="admin-kpi-grid" aria-label="Key metrics">
+        {/* Period User Breakdown: Active Now / Today / Yesterday / This Month / Prev Month / Total */}
+        <section className="admin-kpi-grid" aria-label="User breakdown">
+          <div className="admin-kpi-card admin-kpi-live">
+            <span className="admin-kpi-label">Active Now (2m)</span>
+            <strong className="admin-kpi-value">{summary.activeNow}</strong>
+            <span className="admin-kpi-sub">Real-time visitors</span>
+          </div>
           <div className="admin-kpi-card">
-            <span className="admin-kpi-label">Page Views</span>
-            <strong className="admin-kpi-value">{summary.pageViews}</strong>
+            <span className="admin-kpi-label">Total Users</span>
+            <strong className="admin-kpi-value">{summary.totalUsers}</strong>
+            <span className="admin-kpi-sub">{summary.pageViews} views</span>
+          </div>
+          <div className="admin-kpi-card">
+            <span className="admin-kpi-label">Today</span>
+            <strong className="admin-kpi-value">{summary.today.users}</strong>
+            <span className="admin-kpi-sub">
+              {summary.today.views} views • {formatDuration(summary.today.timeSec)}
+            </span>
+          </div>
+          <div className="admin-kpi-card">
+            <span className="admin-kpi-label">Yesterday</span>
+            <strong className="admin-kpi-value">{summary.yesterday.users}</strong>
+            <span className="admin-kpi-sub">
+              {summary.yesterday.views} views •{' '}
+              {formatDuration(summary.yesterday.timeSec)}
+            </span>
+          </div>
+          <div className="admin-kpi-card">
+            <span className="admin-kpi-label">This Month</span>
+            <strong className="admin-kpi-value">{summary.thisMonth.users}</strong>
+            <span className="admin-kpi-sub">
+              {summary.thisMonth.views} views •{' '}
+              {formatDuration(summary.thisMonth.timeSec)}
+            </span>
+          </div>
+          <div className="admin-kpi-card">
+            <span className="admin-kpi-label">Previous Month</span>
+            <strong className="admin-kpi-value">{summary.prevMonth.users}</strong>
+            <span className="admin-kpi-sub">
+              {summary.prevMonth.views} views •{' '}
+              {formatDuration(summary.prevMonth.timeSec)}
+            </span>
+          </div>
+        </section>
+
+        {/* Time & Engagement KPIs */}
+        <section className="admin-kpi-grid" aria-label="Engagement metrics">
+          <div className="admin-kpi-card">
+            <span className="admin-kpi-label">Total Time Spent</span>
+            <strong className="admin-kpi-value">
+              {formatDuration(summary.totalTimeSec)}
+            </strong>
+            <span className="admin-kpi-sub">All sessions</span>
+          </div>
+          <div className="admin-kpi-card">
+            <span className="admin-kpi-label">Avg Time / User</span>
+            <strong className="admin-kpi-value">
+              {formatDuration(summary.avgTimeSec)}
+            </strong>
+            <span className="admin-kpi-sub">Engagement</span>
           </div>
           <div className="admin-kpi-card">
             <span className="admin-kpi-label">Song Plays</span>
             <strong className="admin-kpi-value">{summary.songPlays}</strong>
+            <span className="admin-kpi-sub">Today: {summary.today.plays}</span>
           </div>
           <div className="admin-kpi-card">
             <span className="admin-kpi-label">Deity Clicks</span>
             <strong className="admin-kpi-value">{summary.godClicks}</strong>
-          </div>
-          <div className="admin-kpi-card">
-            <span className="admin-kpi-label">Settings Opens</span>
-            <strong className="admin-kpi-value">{summary.settingsOpens}</strong>
+            <span className="admin-kpi-sub">Home selections</span>
           </div>
           <div className="admin-kpi-card">
             <span className="admin-kpi-label">App Link Clicks</span>
             <strong className="admin-kpi-value">{summary.appClicks}</strong>
+            <span className="admin-kpi-sub">Our Other Apps</span>
           </div>
           <div className="admin-kpi-card">
             <span className="admin-kpi-label">Contact Clicks</span>
             <strong className="admin-kpi-value">{summary.contactClicks}</strong>
+            <span className="admin-kpi-sub">Email &amp; phynex.in</span>
           </div>
+        </section>
+
+        {/* Google AdSense Panel */}
+        <section className="admin-card admin-ads-card">
+          <div className="admin-card-head">
+            <h2 className="admin-card-title">Google AdSense Overview</h2>
+            <a
+              href="https://adsense.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="admin-btn-ghost"
+            >
+              <span>Open AdSense Revenue</span>
+              <ExternalLinkIcon size={14} color="#ffd700" />
+            </a>
+          </div>
+          <div className="admin-ads-grid">
+            <div className="admin-ads-stat">
+              <span className="admin-kpi-label">Publisher ID</span>
+              <strong className="admin-ads-mono">{ADS_CONFIG.client}</strong>
+            </div>
+            <div className="admin-ads-stat">
+              <span className="admin-kpi-label">Bottom Banner Slot</span>
+              <strong className="admin-ads-mono">
+                {ADS_CONFIG.slots.bottomBanner || 'Not configured'}
+              </strong>
+            </div>
+            <div className="admin-ads-stat">
+              <span className="admin-kpi-label">Ads Filled</span>
+              <strong className="admin-ads-num ok">{summary.ads.filled}</strong>
+            </div>
+            <div className="admin-ads-stat">
+              <span className="admin-kpi-label">Ads Unfilled</span>
+              <strong className="admin-ads-num warn">
+                {summary.ads.unfilled}
+              </strong>
+            </div>
+            <div className="admin-ads-stat">
+              <span className="admin-kpi-label">Fill Rate</span>
+              <strong className="admin-ads-num">{summary.ads.fillRate}%</strong>
+            </div>
+          </div>
+          <p className="admin-ads-note">
+            Note: Google AdSense revenue (₹ / $) is only available inside the{' '}
+            <a
+              href="https://adsense.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="legal-link"
+            >
+              AdSense Reports
+            </a>{' '}
+            dashboard (Google does not allow exposing earnings directly in browser
+            code). Live ads start filling automatically once <strong>phynex.in</strong>{' '}
+            changes from <em>Getting ready</em> to <em>Ready</em>.
+          </p>
         </section>
 
         {/* 7-Day Activity Chart */}
@@ -333,12 +455,12 @@ export const AdminScreen: React.FC = () => {
             <h2 className="admin-card-title">External Analytics Links</h2>
             <div className="admin-ext-links">
               <a
-                href="https://analytics.google.com"
+                href="https://vercel.com/dashboard"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="admin-ext-link"
               >
-                <span>Google Analytics (GA4)</span>
+                <span>Vercel Web Analytics</span>
                 <ExternalLinkIcon size={16} color="#ffd700" />
               </a>
               <a
@@ -351,12 +473,12 @@ export const AdminScreen: React.FC = () => {
                 <ExternalLinkIcon size={16} color="#ffd700" />
               </a>
               <a
-                href="https://vercel.com/dashboard"
+                href="https://analytics.google.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="admin-ext-link"
               >
-                <span>Vercel Web Analytics</span>
+                <span>Google Analytics (GA4)</span>
                 <ExternalLinkIcon size={16} color="#ffd700" />
               </a>
             </div>
@@ -379,7 +501,8 @@ export const AdminScreen: React.FC = () => {
           </div>
           {summary.recent.length === 0 ? (
             <p className="admin-empty">
-              Open the homepage, click a deity, or play a song to see live events appear here.
+              Open the homepage, click a deity, or play a song to see live events
+              appear here.
             </p>
           ) : (
             <div className="admin-table-wrap">

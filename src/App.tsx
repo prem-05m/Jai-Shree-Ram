@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   BrowserRouter,
   Route,
@@ -44,6 +45,42 @@ const AppShell: React.FC = () => {
     trackEvent('page_view', location.pathname || '/');
   }, [location.pathname]);
 
+  // Real-time session duration tracking (15s heartbeat while visible)
+  useEffect(() => {
+    let lastTick = Date.now();
+
+    const flushElapsed = () => {
+      if (document.visibilityState !== 'visible') {
+        lastTick = Date.now();
+        return;
+      }
+      const now = Date.now();
+      const deltaSec = Math.round((now - lastTick) / 1000);
+      lastTick = now;
+      if (deltaSec >= 2 && deltaSec <= 120) {
+        trackEvent('time_ping', location.pathname || '/', undefined, deltaSec);
+      }
+    };
+
+    const interval = window.setInterval(flushElapsed, 15000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        flushElapsed();
+      } else {
+        lastTick = Date.now();
+      }
+    };
+    const onPageHide = () => flushElapsed();
+
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, [location.pathname]);
+
   const isAudioPlayer = location.pathname.startsWith('/player/');
   const isIntroVideo = location.pathname.startsWith('/intro/');
   const isAdmin = location.pathname.startsWith('/admin');
@@ -81,6 +118,7 @@ const AppShell: React.FC = () => {
       {!hideBottomBar && <BottomBrandingBar />}
 
       {!isOnline && <ConnectionLostPopup onRetry={handleRetryConnection} />}
+      <Analytics />
     </div>
   );
 };

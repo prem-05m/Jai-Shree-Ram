@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { ADS_CONFIG } from '../config/adsConfig';
+import { trackEvent } from '../services/analytics';
 
 declare global {
   interface Window {
@@ -21,6 +22,8 @@ export const AdSenseBanner: React.FC<AdSenseBannerProps> = ({
   className = '',
 }) => {
   const pushedRef = useRef(false);
+  const insRef = useRef<HTMLModElement | null>(null);
+  const reportedRef = useRef(false);
 
   useEffect(() => {
     if (!ADS_CONFIG.enabled || !slot || pushedRef.current) return;
@@ -32,6 +35,29 @@ export const AdSenseBanner: React.FC<AdSenseBannerProps> = ({
     }
   }, [slot]);
 
+  useEffect(() => {
+    const el = insRef.current;
+    if (!el || !ADS_CONFIG.enabled || !slot || reportedRef.current) return;
+
+    const observer = new MutationObserver(() => {
+      const status = el.getAttribute('data-ad-status');
+      if (reportedRef.current) return;
+      if (status === 'filled') {
+        reportedRef.current = true;
+        trackEvent('ad_filled', `Slot ${slot}`, { slot });
+      } else if (status === 'unfilled') {
+        reportedRef.current = true;
+        trackEvent('ad_unfilled', `Slot ${slot}`, { slot });
+      }
+    });
+
+    observer.observe(el, {
+      attributes: true,
+      attributeFilter: ['data-ad-status'],
+    });
+    return () => observer.disconnect();
+  }, [slot]);
+
   if (!ADS_CONFIG.enabled || !slot) {
     return null;
   }
@@ -39,6 +65,7 @@ export const AdSenseBanner: React.FC<AdSenseBannerProps> = ({
   return (
     <div className={`adsense-container ${className}`.trim()}>
       <ins
+        ref={insRef}
         className="adsbygoogle"
         style={{ display: 'block', width: '100%' }}
         data-ad-client={ADS_CONFIG.client}

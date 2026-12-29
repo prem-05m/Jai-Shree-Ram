@@ -2069,3 +2069,91 @@ button:focus-visible {
   background: rgba(96, 165, 250, 0.2);
   color: #7ab8ff;
 }
+
+.admin-ev-badge.ev-ad_filled {
+  background: rgba(29, 185, 84, 0.2);
+  color: #3be87a;
+}
+
+.admin-ev-badge.ev-ad_unfilled {
+  background: rgba(255, 193, 7, 0.18);
+  color: #ffd54f;
+}
+
+.admin-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ee670;
+  margin-right: 4px;
+  box-shadow: 0 0 8px rgba(46, 230, 112, 0.85);
+}
+
+.admin-kpi-live {
+  border-color: rgba(46, 230, 112, 0.45);
+  background: linear-gradient(145deg, #0f1c14 0%, #141418 100%);
+}
+
+.admin-kpi-live .admin-kpi-value {
+  color: #3be87a;
+}
+
+.admin-kpi-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.admin-ads-card {
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+.admin-ads-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 720px) {
+  .admin-ads-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.admin-ads-stat {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-ads-mono {
+  font-size: 12px;
+  color: #ffffff;
+  word-break: break-all;
+}
+
+.admin-ads-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.admin-ads-num.ok {
+  color: #3be87a;
+}
+
+.admin-ads-num.warn {
+  color: #ffb74d;
+}
+
+.admin-ads-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+}
