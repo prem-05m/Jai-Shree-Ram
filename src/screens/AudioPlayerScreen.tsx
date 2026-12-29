@@ -16,6 +16,7 @@ import {
   setBgVolume as saveBgVolume,
   setPlaybackSpeed as savePlaybackSpeed,
 } from '../services/playerSettings';
+import { trackEvent } from '../services/analytics';
 import type { God, LyricLine } from '../types/god';
 
 interface AudioPlayerScreenProps {
@@ -49,6 +50,15 @@ export const AudioPlayerScreen: React.FC<AudioPlayerScreenProps> = ({
   }, [initialIndex, godId, songId]);
 
   const currentSong = initialPlaylist[currentSongIndex] ?? resolved?.song ?? null;
+
+  useEffect(() => {
+    if (currentSong) {
+      trackEvent('song_play', currentSong.title, {
+        god_id: god?.id || '',
+        song_id: currentSong.id,
+      });
+    }
+  }, [currentSong?.id, currentSong?.title, god?.id]);
   const isVishnu = god ? isVishnuGod(god) : false;
   const isBgNil = currentSong?.bgAssetPath === 'NONE' || !currentSong?.bgUrl;
 

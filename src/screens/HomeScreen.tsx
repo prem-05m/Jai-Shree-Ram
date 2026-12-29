@@ -8,6 +8,7 @@ import {
   fetchRemoteConfig,
   type AppRemoteConfig,
 } from '../services/remoteConfig';
+import { trackEvent } from '../services/analytics';
 import type { God } from '../types/god';
 
 interface HomeScreenProps {
@@ -33,6 +34,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
   }, []);
 
   const handleGodClick = (god: God) => {
+    trackEvent('god_click', god.name, { god_id: god.id });
     if (god.introVideoUrl && god.introVideoUrl.trim().length > 0) {
       navigate(`/intro/${god.id}`);
     } else if (god.songs.length === 1 && god.songs[0].isFolder) {
@@ -51,7 +53,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ gods }) => {
           type="button"
           className="home-settings-btn"
           aria-label="Open Settings"
-          onClick={() => setShowSettings(true)}
+          onClick={() => {
+            trackEvent('settings_open', 'Settings Modal');
+            setShowSettings(true);
+          }}
         >
           <SettingsIcon size={24} color="#ffffff" />
         </button>

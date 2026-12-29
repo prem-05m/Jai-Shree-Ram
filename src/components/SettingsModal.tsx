@@ -10,6 +10,7 @@ import {
   DEFAULT_REMOTE_CONFIG,
   type AppRemoteConfig,
 } from '../services/remoteConfig';
+import { trackEvent } from '../services/analytics';
 import type { God } from '../types/god';
 import {
   ArrowBackIcon,
@@ -210,6 +211,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           className="settings-app-row"
+                          onClick={() =>
+                            trackEvent('app_click', app.title, {
+                              url: app.playStoreUrl,
+                            })
+                          }
                         >
                           <img
                             src={app.iconUrl}
@@ -272,6 +278,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <a
                       href={`mailto:${remoteConfig.contact.email}?subject=Project%20%2F%20Inquiry%20-%20Phynex`}
                       className="contact-pro-cta"
+                      onClick={() =>
+                        trackEvent('contact_click', remoteConfig.contact.email, {
+                          channel: 'email',
+                        })
+                      }
                     >
                       <span className="contact-pro-cta-left">
                         <MailIcon size={18} color="#000000" />
@@ -286,6 +297,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="contact-pro-cta-secondary"
+                        onClick={() =>
+                          trackEvent('contact_click', remoteConfig.contact.websiteLabel, {
+                            channel: 'website',
+                          })
+                        }
                       >
                         <span className="contact-pro-cta-left">
                           <GlobeIcon size={18} color="#ffd700" />

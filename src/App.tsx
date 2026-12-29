@@ -8,12 +8,14 @@ import {
 import { BottomBrandingBar } from './components/BottomBrandingBar';
 import { ConnectionLostPopup } from './components/ConnectionLostPopup';
 import { DEFAULT_GODS } from './data/godsData';
+import { AdminScreen } from './screens/AdminScreen';
 import { AudioPlayerScreen } from './screens/AudioPlayerScreen';
 import { FolderListScreen } from './screens/FolderListScreen';
 import { GodDetailScreen } from './screens/GodDetailScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { IntroVideoScreen } from './screens/IntroVideoScreen';
 import { LegalPage } from './screens/LegalPage';
+import { initExternalAnalytics, trackEvent } from './services/analytics';
 
 const AppShell: React.FC = () => {
   const location = useLocation();
@@ -34,9 +36,18 @@ const AppShell: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    initExternalAnalytics();
+  }, []);
+
+  useEffect(() => {
+    trackEvent('page_view', location.pathname || '/');
+  }, [location.pathname]);
+
   const isAudioPlayer = location.pathname.startsWith('/player/');
   const isIntroVideo = location.pathname.startsWith('/intro/');
-  const hideBottomBar = isAudioPlayer || isIntroVideo;
+  const isAdmin = location.pathname.startsWith('/admin');
+  const hideBottomBar = isAudioPlayer || isIntroVideo || isAdmin;
 
   const handleRetryConnection = () => {
     setIsOnline(navigator.onLine);
@@ -63,6 +74,7 @@ const AppShell: React.FC = () => {
         <Route path="/privacy-policy" element={<LegalPage kind="privacy" />} />
         <Route path="/terms" element={<LegalPage kind="terms" />} />
         <Route path="/contact" element={<LegalPage kind="contact" />} />
+        <Route path="/admin" element={<AdminScreen />} />
         <Route path="*" element={<HomeScreen gods={gods} />} />
       </Routes>
 
